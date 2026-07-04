@@ -1,0 +1,60 @@
+<div class="col-md-8  offset-md-2 mt-3">
+    <mat-card>
+        <mat-card-content>
+            <h3 class="font-weight-bold text-center">{{isinEditMode ? 'Update Product' : 'Add Product'}}</h3>
+            <form [formGroup]="ProductForm" (ngSubmit)="onproductsubmit()">
+                <div class="form-group">
+                    <label for="pname">Product Name</label>
+                    <input type="text" formControlName="pname" class="form-control" id="pname">
+                    <small *ngIf="ProductForm.get('pname')?.touched && ProductForm.get('pname')?.invalid">
+                        Product Name Is Requried.
+                    </small>
+                </div>
+                <div class="form-group">
+                    <label for="pprice">Price</label>
+                    <input type="number" formControlName="pprice" class="form-control" id="pprice">
+                    <small *ngIf="ProductForm.get('pprice')?.touched && ProductForm.get('pprice')?.invalid">
+                        Price Is Requried
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="Status">Status</label>
+                    <select formControlName="pstatus" type="text" class="form-control" id="pstatus">
+                        <option value="In-Progress">In-Progress</option>
+                        <option value="Dispatched">Dispatched</option>
+                        <option value="Delivered">Delivered</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="Description">Description</label>
+                    <textarea type="text" formControlName="pdescription" class="form-control"
+                        id="pdescription"></textarea>
+                    <small *ngIf="ProductForm.get('pdescription')?.touched && ProductForm.get('pdescription')?.invalid">
+                        Description Is Requried
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="pimage">Product Image</label>
+                    <input type="text" formControlName="pimage" class="form-control" id="pimage">
+                    <small *ngIf="ProductForm.get('pimage')?.touched && ProductForm.get('pimage')?.invalid">
+                        Image Is Requried
+                    </small>
+                </div>
+                <div class="form-group">
+                    <label for="canReturn">CanReturn</label>
+                    <select formControlName="canReturn" type="text" class="form-control" id="canReturn">
+                        <option [ngValue]="1">Yes</option>
+                        <option [ngValue]="0">No</option>
+                    </select>
+                </div>
+
+                <button *ngIf="!isinEditMode" type="submit" class="btn btn-sm btn-outline-primary w-100">Add
+                    Product</button>
+                <button *ngIf="isinEditMode" type="button" (click)="onUpdate()" [disabled]="DisableUpdatebtn"
+                    class="btn btn-sm btn-outline-primary w-100">Update Product</button>
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>
