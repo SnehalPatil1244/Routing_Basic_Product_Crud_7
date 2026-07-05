@@ -3,6 +3,7 @@ import { ProductService } from '../../services/product.service';
 import { Router } from '@angular/router';
 import { UsersService } from '../../services/users.service';
 import { FairsService } from '../../services/fairs.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-nav-bar',
@@ -14,7 +15,8 @@ export class NavBarComponent implements OnInit {
   constructor(private productservice: ProductService,
     private router: Router,
     private userservice: UsersService,
-    private fairservice : FairsService
+    private fairservice : FairsService,
+    private authservice : AuthService
   ) { }
 
   ngOnInit(): void {
@@ -46,7 +48,12 @@ export class NavBarComponent implements OnInit {
         this.router.navigate(['/fairs', res[0].fairId])
       }
     })
+  }
 
+  logout(){
+    this.authservice.LogOut()
+    this.router.navigate([''])
+    
   }
 
 }

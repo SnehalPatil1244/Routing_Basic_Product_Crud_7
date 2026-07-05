@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -25,6 +24,8 @@ import { HomepageComponent } from './shared/components/homepage/homepage.compone
 import { FairsCardComponent } from './shared/components/fairs-card/fairs-card.component';
 import { FairsDetailsComponent } from './shared/components/fairs-details/fairs-details.component';
 import { FairsDashBoardComponent } from './shared/components/fairs-dash-board/fairs-dash-board.component';
+import { AuthComponent } from './shared/components/auth/auth.component';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -42,7 +43,9 @@ import { FairsDashBoardComponent } from './shared/components/fairs-dash-board/fa
     HomepageComponent,
     FairsCardComponent,
     FairsDetailsComponent,
-    FairsDashBoardComponent
+    FairsDashBoardComponent,
+    AuthComponent,
+
   ],
   imports: [
     BrowserModule,
@@ -55,7 +58,8 @@ import { FairsDashBoardComponent } from './shared/components/fairs-dash-board/fa
     MatDialogModule,
     MatChipsModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]
