@@ -132,7 +132,10 @@ export class UserFormComponent implements OnInit {
           }
           this.skillsArr.clear()
           this.edituser.skills.forEach(ele => {
-            let control = new FormControl(ele)
+            let control = new FormControl({
+              value: ele,
+              disabled: res.userRole === 'Candidate'
+            })
             this.skillsArr.push(control)
           })
         }
@@ -157,6 +160,17 @@ export class UserFormComponent implements OnInit {
         })
     }
 
+  }
+
+  onremoveskills(i: number) {
+    this.skillsArr.removeAt(i)
+  }
+
+  canDeactivate(): boolean {
+    if(this.Userform.dirty && this.isinEditMode) {
+      return confirm(`Are You Sure You want To Discard The Changes !!`)
+    }
+    return true
   }
 
 }

@@ -20,26 +20,31 @@ export class ProductsComponent implements OnInit {
     private productservice: ProductService,
     private snackbar: SnackbarService,
     private matdialog: MatDialog
-  ) { }
-
-  ngOnInit(): void {
-    this.getproducts()
-  }
-
-  getproducts() {
-    this.routes.params.subscribe(param => {
-      this.productId = param['productId']
-      if (this.productId) {
-        this.productservice.fetchProductById(this.productId)
-          .subscribe({
-            next: data => {
-              this.productobj = data
-            }
-          })
-
-      }
+  ) {
+    this.routes.data.subscribe(res => {
+      this.productobj = res['products']
+      this.productId = res['products'].pid
     })
   }
+
+  ngOnInit(): void {
+    // this.getproducts()
+  }
+
+  // getproducts() {
+  //   this.routes.params.subscribe(param => {
+  //     this.productId = param['productId']
+  //     if (this.productId) {
+  //       this.productservice.fetchProductById(this.productId)
+  //         .subscribe({
+  //           next: data => {
+  //             this.productobj = data
+  //           }
+  //         })
+
+  //     }
+  //   })
+  // }
 
   redirectToEdit() {
     this.router.navigate(['/products', this.productId, 'edit'], {

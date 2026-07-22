@@ -11,15 +11,21 @@ import { AuthService } from '../../services/auth.service';
   styleUrls: ['./nav-bar.component.scss']
 })
 export class NavBarComponent implements OnInit {
-
+  userRole !: string
   constructor(private productservice: ProductService,
     private router: Router,
     private userservice: UsersService,
-    private fairservice : FairsService,
-    private authservice : AuthService
+    private fairservice: FairsService,
+    private authservice: AuthService
   ) { }
 
   ngOnInit(): void {
+    this.userRole = this.authservice.getuserRole()!
+    this.authservice.isLogging$.subscribe({
+      next: res => {
+        this.userRole = res
+      }
+    })
   }
 
   ongoproducts() {
@@ -42,18 +48,18 @@ export class NavBarComponent implements OnInit {
     })
   }
 
-  ongofairs(){
+  ongofairs() {
     this.fairservice.fetchfairs().subscribe({
-      next : res => {
+      next: res => {
         this.router.navigate(['/fairs', res[0].fairId])
       }
     })
   }
 
-  logout(){
+  logout() {
     this.authservice.LogOut()
     this.router.navigate([''])
-    
+
   }
 
 }

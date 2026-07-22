@@ -52,9 +52,9 @@ export class ProductFormComponent implements OnInit {
           next: res => {
             this.ProductForm.reset()
             this.snackbar.opensnackbar(res.msg)
-            
-            this.router.navigate(['products', product.pid],{
-              queryParams  : { cr : res.data.canReturn}
+
+            this.router.navigate(['products', product.pid], {
+              queryParams: { cr: res.data.canReturn }
             }
 
             )
@@ -93,17 +93,20 @@ export class ProductFormComponent implements OnInit {
             this.ProductForm.reset()
             this.isinEditMode = false
             this.snackbar.opensnackbar(res.msg)
-            this.router.navigate(['products', updatedproduct.pid],{
-              queryParams : {cr : updatedproduct.canReturn}
+            this.router.navigate(['products', updatedproduct.pid], {
+              queryParams: { cr: updatedproduct.canReturn }
             })
           },
           error: err => {
             console.log(err);
-
           }
         })
     }
-
-
+  }
+  canDeactivate(): boolean {
+    if (this.ProductForm.dirty && this.isinEditMode) {
+      return confirm(`Are You Sure You Want To Discard The Changes !!`)
+    }
+    return true
   }
 }

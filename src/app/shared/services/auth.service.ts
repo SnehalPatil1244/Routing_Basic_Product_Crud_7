@@ -2,12 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { ILogin, ISingIn } from '../models/auth';
+import { Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   auth_Base_Url: string = environment.authbaseurl
+  isLogging$ : Subject<string> = new Subject<string>();
 
   constructor(private http: HttpClient) { }
 
@@ -26,15 +28,15 @@ export class AuthService {
   saveuserRole(userRole: string) {
     localStorage.setItem('userRole', userRole)
   }
-  gettoken() {
-    localStorage.getItem('token')
+  gettoken(): string | null {
+    return localStorage.getItem('token')
   }
 
-  getuserRole() {
-    localStorage.getItem('userRole')
+  getuserRole(): string | null {
+    return localStorage.getItem('userRole')
   }
 
-  LogOut(){
+  LogOut() {
     localStorage.removeItem('token')
     localStorage.removeItem('userRole')
   }
