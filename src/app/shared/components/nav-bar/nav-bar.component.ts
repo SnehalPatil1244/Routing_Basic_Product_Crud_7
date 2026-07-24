@@ -13,7 +13,7 @@ import { AuthService } from '../../services/auth.service';
 export class NavBarComponent implements OnInit {
   userRole !: string
   constructor(private productservice: ProductService,
-    private router: Router,
+    public router: Router,
     private userservice: UsersService,
     private fairservice: FairsService,
     private authservice: AuthService
