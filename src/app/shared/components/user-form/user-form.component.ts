@@ -14,7 +14,7 @@ import { FocusMonitor } from '@angular/cdk/a11y';
 export class UserFormComponent implements OnInit {
   Userform !: FormGroup
   isinEditMode: boolean = false
-  edituser !: Iuser
+  edituser?: Iuser
   userId !: string
 
   constructor(private userserive: UsersService,
@@ -51,7 +51,7 @@ export class UserFormComponent implements OnInit {
           this.formcontrols['address'].get('permanent')?.disable()
         }
         else if (this.isinEditMode && !val) {
-          this.formcontrols['address'].get('permanent')?.patchValue(this.edituser.address.permanent)
+          this.formcontrols['address'].get('permanent')?.patchValue(this.edituser?.address.permanent)
           this.formcontrols['address'].get('permanent')?.enable()
         }
         else {
@@ -167,7 +167,7 @@ export class UserFormComponent implements OnInit {
   }
 
   canDeactivate(): boolean {
-    if(this.Userform.dirty && this.isinEditMode) {
+    if (this.Userform.dirty && this.isinEditMode) {
       return confirm(`Are You Sure You want To Discard The Changes !!`)
     }
     return true

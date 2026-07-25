@@ -41,10 +41,10 @@ export class AuthComponent implements OnInit {
   }
 
   get l() {
-    return this.LoginForm.value
+    return this.LoginForm.controls
   }
   get s() {
-    return this.SignUpForm.value
+    return this.SignUpForm.controls
   }
 
   onlogin() {

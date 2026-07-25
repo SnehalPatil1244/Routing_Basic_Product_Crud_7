@@ -11,7 +11,7 @@
         <li class="mr-3"><a (click)="ongouser()"[class.active-link]="router.url.startsWith('/users')">Users</a></li>
         <li class="mr-3"><a (click)="ongoproducts()"[class.active-link]="router.url.startsWith('/products')">Products</a></li>
         <li class="mr-5"><a (click)="ongofairs()"[class.active-link]="router.url.startsWith('/fairs')">Fairs</a></li>
-        <strong class="text-black badge-warning p-3">{{userRole}}</strong>
+        <strong class="text-black badge-warning p-2" style="border-radius: 5px;">{{userRole}}</strong>
         <button class="ml-3" mat-raised-button color="warn" (click)="logout()">LogOut</button>
       </ul>
     </div>
